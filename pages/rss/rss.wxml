@@ -1,0 +1,74 @@
+<!-- rss.wxml -->
+<view class="container">
+  <view class="content-wrapper">
+    <!-- 页面标题和开关 -->
+    <view class="page-header">
+      <view class="page-title">
+        <text class="title-main">{{rssTitle || 'RSS 订阅'}}</text>
+        <text class="title-sub">Feed</text>
+      </view>
+    </view>
+
+    <!-- 头部区域 - 已隐藏 -->
+    <header style="display: none;"> <!-- 隐藏链接输入区域，用户可以直接查看RSS内容 -->
+      <view class="header-title">RSS订阅</view>
+      <view class="input-container">
+        <input 
+          class="rss-url-input" 
+          type="text" 
+          placeholder="请输入RSS链接" 
+          value="{{rssUrl}}" 
+          bindinput="onUrlInput"
+        />
+        <button 
+          class="parse-btn" 
+          bindtap="parseRss" 
+          loading="{{loading}}"
+        >
+          {{loading ? '解析中...' : '解析RSS'}}
+        </button>
+      </view>
+    </header>
+
+    <!-- 错误信息 -->
+    <view wx:if="{{error}}" class="error-message">{{error}}</view>
+
+    <!-- 文章列表 -->
+    <view class="article-list">
+      <!-- 按日期分组展示 -->
+      <view wx:for="{{groupedArticles}}" wx:key="date" class="date-group">
+        <!-- 日期标题 -->
+        <view class="date-title">{{item.date}}</view>
+        
+        <!-- 日期分组下的文章 -->
+        <view class="date-articles">
+          <view wx:for="{{item.articles}}" wx:for-item="article" wx:key="guid" class="article-item" bindtap="openArticle" data-link="{{article.link}}">
+            <!-- 作者和时间 -->
+            <view class="article-meta">
+              <text class="article-author" wx:if="{{article.author}}">{{article.author}}</text>
+              <text class="article-time">{{article.time}}</text>
+            </view>
+            
+            <!-- 文章标题 -->
+            <view class="article-title">{{article.title}}</view>
+            
+            <!-- 文章描述 -->
+            <view class="article-description" wx:if="{{article.description}}">
+              <rich-text nodes="{{article.description}}"></rich-text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载提示 -->
+    <view wx:if="{{loading}}" class="loading">
+      <text>正在加载...</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty" wx:if="{{!loading && !error && groupedArticles.length === 0}}">
+      暂无文章数据
+    </view>
+  </view>
+</view>

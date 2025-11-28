@@ -1,0 +1,18 @@
+{
+  "name": "allinone",
+  "version": "1.0.0",
+  "description": "微信小程序示例项目",
+  "main": "app.js",
+  "scripts": {
+    "dev": "echo 'Development mode for native wechat mini program'",
+    "build": "echo 'Build mode for native wechat mini program'"
+  },
+  "keywords": [
+    "weapp",
+    "miniprogram"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {},
+  "dependencies": {}
+}

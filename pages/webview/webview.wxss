@@ -1,0 +1,33 @@
+/* pages/webview/webview.wxss */
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  background-color: #121212;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #121212;
+}
+
+.loading::before {
+  content: '';
+  width: 50rpx;
+  height: 50rpx;
+  border: 5rpx solid rgba(255, 127, 0, 0.2);
+  border-left-color: #ff7f00;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-right: 20rpx;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

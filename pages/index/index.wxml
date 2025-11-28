@@ -1,0 +1,18 @@
+<!--index.wxml-->
+<view class="container">
+  <!-- 导航菜单 -->
+  <view class="nav-header">
+    <text class="nav-title">AI ALL IN ONE</text>
+    <text class="nav-subtitle">精选AI资讯</text>
+  </view>
+  
+  <view class="nav-menu">
+    <view wx:for="{{menuList}}" wx:key="id" class="menu-item" bindtap="{{item.tapHandler}}">
+      <view class="menu-icon">{{item.icon}}</view>
+      <view class="menu-content">
+        <text class="menu-title">{{item.title}}</text>
+        <text class="menu-desc" wx:if="{{item.showDesc}}">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,10 @@
+<!-- webview.wxml -->
+<view class="container">
+  <web-view 
+    id="webview"
+    src="{{url}}" 
+    bindload="onWebviewLoad" 
+    binderror="onWebviewError"
+    style="width: 100%; height: 100vh;"
+  ></web-view>
+</view>
