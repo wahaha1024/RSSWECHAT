@@ -429,6 +429,32 @@ Page({
       webview.reload();
     }
   },
+  
+  // 尝试在外部浏览器打开链接
+  openInBrowser: function() {
+    wx.showModal({
+      title: '打开链接',
+      content: '是否在外部浏览器打开该链接？',
+      success: (res) => {
+        if (res.confirm) {
+          wx.openUrl({
+            url: this.data.url,
+            success: () => {
+              console.log('外部浏览器打开成功');
+            },
+            fail: (err) => {
+              wx.showToast({
+                title: '打开失败',
+                icon: 'none',
+                duration: 2000
+              });
+              console.error('外部浏览器打开失败:', err);
+            }
+          });
+        }
+      }
+    });
+  },
 
   onShow: function() {
     wx.setNavigationBarTitle({

@@ -25,5 +25,6 @@
       <button class="btn copy-btn" bindtap="copyUrl">复制链接</button>
       <button class="btn retry-btn" bindtap="retryLoad">重试</button>
     </view>
+    <button class="btn browser-btn" bindtap="openInBrowser" style="margin-top: 20rpx;">在外部浏览器打开</button>
   </view>
 </view>
