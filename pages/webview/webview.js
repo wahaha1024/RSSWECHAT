@@ -6,14 +6,23 @@ Page({
   data: {
     url: '',
     isLoading: true,
-    enableReadyou: true // 默认启用readyou排版优化
+    enableReadyou: true, // 默认启用readyou排版优化
+    showError: false,
+    errorMessage: '无法打开该链接，请检查网络连接或链接是否有效'
   },
 
   onLoad: function(options) {
     if (options.url) {
+      let url = decodeURIComponent(options.url);
       const enableReadyou = options.enableReadyou === 'true';
+      
+      // 处理带有#wechat_redirect后缀的链接，这种链接在微信小程序中无法直接打开
+      if (url.includes('#wechat_redirect')) {
+        url = url.replace('#wechat_redirect', '');
+      }
+      
       this.setData({
-        url: decodeURIComponent(options.url),
+        url: url,
         enableReadyou: enableReadyou
       });
     }
@@ -380,16 +389,73 @@ Page({
   },
 
   onWebviewError: function() {
-    this.setData({ isLoading: false });
-    wx.showToast({
-      title: '加载失败',
-      icon: 'none'
+    this.setData({ 
+      isLoading: false,
+      showError: true
     });
+  },
+
+  // 复制链接到剪贴板
+  copyUrl: function() {
+    wx.setClipboardData({
+      data: this.data.url,
+      success: function() {
+        wx.showToast({
+          title: '链接已复制',
+          icon: 'success',
+          duration: 2000
+        });
+      },
+      fail: function() {
+        wx.showToast({
+          title: '复制失败',
+          icon: 'none',
+          duration: 2000
+        });
+      }
+    });
+  },
+
+  // 重试加载网页
+  retryLoad: function() {
+    this.setData({ 
+      isLoading: true,
+      showError: false
+    });
+    
+    // 重新加载网页
+    const webview = this.selectComponent('#webview');
+    if (webview) {
+      webview.reload();
+    }
   },
 
   onShow: function() {
     wx.setNavigationBarTitle({
-      title: '文章详情'
+      title: '鏂囩珷璇︽儏'
     });
+  },
+
+  // 小程序转发功能
+  onShareAppMessage: function(res) {
+    return {
+      title: 'AI ALL IN ONE - 文章阅读',
+      path: '/pages/webview/webview',
+      imageUrl: '',
+      success: function(res) {
+        wx.showToast({
+          title: '转发成功',
+          icon: 'success',
+          duration: 2000
+        })
+      },
+      fail: function(res) {
+        wx.showToast({
+          title: '转发失败',
+          icon: 'none',
+          duration: 2000
+        })
+      }
+    }
   }
 });

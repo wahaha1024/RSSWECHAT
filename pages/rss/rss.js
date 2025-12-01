@@ -265,7 +265,7 @@ Page({
             // 按日期分组文章
             const groupedArticles = this.groupArticlesByDate(articles);
             
-            // 提取RSS源标题
+            // 提取标题
             let rssTitle = '';
             if (res.data.feed && res.data.feed.title) {
               rssTitle = res.data.feed.title;
@@ -379,5 +379,28 @@ Page({
     }
     // 页面加载时自动解析RSS链接
     this.parseRss();
+  },
+
+  // 小程序转发功能
+  onShareAppMessage: function(res) {
+    return {
+      title: 'AI ALL IN ONE - RSS阅读',
+      path: '/pages/rss/rss',
+      imageUrl: '',
+      success: function(res) {
+        wx.showToast({
+          title: '转发成功',
+          icon: 'success',
+          duration: 2000
+        })
+      },
+      fail: function(res) {
+        wx.showToast({
+          title: '转发失败',
+          icon: 'none',
+          duration: 2000
+        })
+      }
+    }
   }
 });

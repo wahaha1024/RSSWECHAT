@@ -16,7 +16,7 @@
         <input 
           class="rss-url-input" 
           type="text" 
-          placeholder="请输入RSS链接" 
+          placeholder="请输入链接" 
           value="{{rssUrl}}" 
           bindinput="onUrlInput"
         />

@@ -1,10 +1,29 @@
 <!-- webview.wxml -->
 <view class="container">
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{isLoading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+  
+  <!-- 网页内容 -->
   <web-view 
     id="webview"
     src="{{url}}" 
     bindload="onWebviewLoad" 
     binderror="onWebviewError"
-    style="width: 100%; height: 100vh;"
+    style="width: 100%; height: 100vh; display: {{isLoading ? 'none' : 'block'}};"
   ></web-view>
+  
+  <!-- 错误处理界面 -->
+  <view class="error-container" wx:if="{{showError}}">
+    <view class="error-icon">⚠️</view>
+    <text class="error-title">无法打开该链接</text>
+    <text class="error-message">{{errorMessage}}</text>
+    <text class="error-url">{{url}}</text>
+    <view class="error-actions">
+      <button class="btn copy-btn" bindtap="copyUrl">复制链接</button>
+      <button class="btn retry-btn" bindtap="retryLoad">重试</button>
+    </view>
+  </view>
 </view>

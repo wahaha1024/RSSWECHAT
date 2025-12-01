@@ -7,6 +7,7 @@
   padding: 60rpx 40rpx;
   position: relative;
   overflow: hidden;
+  transition: all 0.3s ease;
 }
 
 /* 添加炫酷背景效果 */
@@ -34,6 +35,7 @@
   color: white;
   position: relative;
   z-index: 1;
+  transition: all 0.5s ease-in-out;
 }
 
 .nav-title {
@@ -71,7 +73,7 @@
 .nav-menu {
   display: flex;
   flex-direction: column;
-  gap: 30rpx;
+  gap: 20rpx;
   position: relative;
   z-index: 1;
 }
@@ -129,17 +131,21 @@
 .menu-content {
   flex: 1;
   position: relative;
-  z-index: 1;
+  z-index: 10;
+  min-width: 0;
 }
 
 .menu-title {
   font-size: 38rpx;
   font-weight: bold;
-  color: #ffffff;
+  color: #ffffff !important;
   display: block;
   margin-bottom: 8rpx;
   text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.5);
   transition: color 0.3s ease;
+  position: relative;
+  z-index: 10;
+  word-break: break-word;
 }
 
 .menu-item:active .menu-title {
@@ -148,11 +154,553 @@
 
 .menu-desc {
   font-size: 28rpx;
-  color: #b3b3b3;
+  color: #b3b3b3 !important;
   display: block;
   transition: color 0.3s ease;
+  position: relative;
+  z-index: 10;
+  word-break: break-word;
 }
 
 .menu-item:active .menu-desc {
   color: #ffffff;
+}
+
+/* 圆形加号按钮样式 */
+.add-btn {
+  position: fixed;
+  bottom: 60rpx;
+  right: 60rpx;
+  width: 100rpx;
+  height: 100rpx;
+  background: rgba(255, 127, 0, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 30rpx rgba(255, 127, 0, 0.1);
+  transition: all 0.3s ease;
+  z-index: 100;
+  backdrop-filter: blur(10rpx);
+}
+
+.add-btn:hover {
+  background: rgba(255, 127, 0, 0.6);
+  transform: scale(1.1);
+  box-shadow: 0 12rpx 40rpx rgba(255, 127, 0, 0.3);
+}
+
+.add-btn:active {
+  transform: scale(0.95);
+  background: rgba(255, 127, 0, 1);
+}
+
+.add-btn-icon {
+  font-size: 60rpx;
+  color: #ffffff;
+  line-height: 1;
+  font-weight: bold;
+  margin-bottom: 5rpx;
+}
+
+/* 模态窗口样式 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 200;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 85%;
+  max-width: 600rpx;
+  max-height: 85vh;
+  background: rgba(30, 30, 30, 0.95);
+  border: 2rpx solid #ff7f00;
+  border-radius: 24rpx;
+  box-shadow: 0 20rpx 60rpx rgba(255, 127, 0, 0.3);
+  backdrop-filter: blur(20rpx);
+  z-index: 300;
+  animation: slideUp 0.3s ease;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.modal-header {
+  padding: 30rpx 40rpx;
+  border-bottom: 2rpx solid rgba(255, 127, 0, 0.3);
+  text-align: center;
+  position: sticky;
+  top: 0;
+  background: rgba(30, 30, 30, 0.95);
+  z-index: 10;
+}
+
+.modal-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #ffffff;
+  background: linear-gradient(135deg, #ffffff 0%, #ff7f00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.modal-content {
+  padding: 30rpx 40rpx;
+}
+
+.form-item {
+  margin-bottom: 40rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.form-label {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 15rpx;
+}
+
+.required {
+  color: #ff7f00;
+}
+
+.form-input, .form-textarea {
+  width: 100%;
+  padding: 25rpx;
+  background: rgba(50, 50, 50, 0.8);
+  border: 2rpx solid rgba(255, 127, 0, 0.3);
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #ffffff;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+.form-input:focus, .form-textarea:focus {
+  outline: none;
+  border-color: #ff7f00;
+  box-shadow: 0 0 20rpx rgba(255, 127, 0, 0.3);
+}
+
+.form-textarea {
+  min-height: 150rpx;
+  resize: none;
+}
+
+/* 图标选择器样式 */
+.icon-selector {
+  margin-top: 10rpx;
+}
+
+.default-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 15rpx;
+}
+
+.icon-item {
+  width: 55rpx;
+  height: 55rpx;
+  border-radius: 10rpx;
+  background: rgba(50, 50, 50, 0.8);
+  border: 2rpx solid rgba(255, 127, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.icon-item:hover {
+  border-color: #ff7f00;
+  transform: scale(1.05);
+}
+
+.icon-item.selected {
+  border-color: #ff7f00;
+  background: rgba(255, 127, 0, 0.2);
+  box-shadow: 0 0 15rpx rgba(255, 127, 0, 0.3);
+}
+
+.icon {
+  font-size: 32rpx;
+  line-height: 1;
+}
+
+.icon-input {
+  margin-top: 10rpx;
+}
+
+.placeholder {
+  color: #888888;
+}
+
+.error-message {
+  display: block;
+  font-size: 26rpx;
+  color: #ff4444;
+  margin-top: 10rpx;
+}
+
+/* 调整模态窗口滚动条样式 */
+.modal-container::-webkit-scrollbar {
+  width: 6rpx;
+}
+
+.modal-container::-webkit-scrollbar-track {
+  background: rgba(50, 50, 50, 0.5);
+  border-radius: 3rpx;
+  margin: 20rpx 0;
+}
+
+.modal-container::-webkit-scrollbar-thumb {
+  background: rgba(255, 127, 0, 0.6);
+  border-radius: 3rpx;
+}
+
+.modal-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 127, 0, 0.8);
+}
+
+/* 调整模态窗口样式，修复提示语被遮挡问题 */
+.modal-container {
+  padding-bottom: 20rpx;
+}
+
+.modal-footer {
+  display: flex;
+  padding: 40rpx;
+  gap: 20rpx;
+  border-top: 2rpx solid rgba(255, 127, 0, 0.3);
+}
+
+.btn {
+  flex: 1;
+  padding: 25rpx;
+  border-radius: 16rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  border: none;
+  outline: none;
+}
+
+.cancel-btn {
+  background: rgba(80, 80, 80, 0.8);
+  color: #ffffff;
+}
+
+.cancel-btn:hover {
+  background: rgba(100, 100, 100, 1);
+}
+
+.save-btn {
+  background: linear-gradient(135deg, #ff7f00 0%, #ff9500 100%);
+  color: #ffffff;
+  box-shadow: 0 10rpx 30rpx rgba(255, 127, 0, 0.3);
+}
+
+.save-btn:hover {
+  transform: translateY(-2rpx);
+  box-shadow: 0 15rpx 40rpx rgba(255, 127, 0, 0.5);
+}
+
+.save-btn:active {
+  transform: translateY(0);
+}
+
+/* 编辑模式样式 */
+.container.edit-mode {
+  background: rgba(18, 18, 18, 0.95);
+  transition: all 0.3s ease;
+}
+
+/* 编辑模式头部样式 */
+.edit-mode-header {
+  margin-top: 20rpx;
+  display: flex;
+  justify-content: center;
+}
+
+.finish-btn {
+  padding: 15rpx 40rpx;
+  background: linear-gradient(135deg, #ff7f00 0%, #ff9500 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 20rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  box-shadow: 0 5rpx 15rpx rgba(255, 127, 0, 0.3);
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.finish-btn:hover {
+  transform: translateY(-2rpx);
+  box-shadow: 0 8rpx 20rpx rgba(255, 127, 0, 0.5);
+}
+
+.finish-btn:active {
+  transform: translateY(0);
+}
+
+/* 拖动排序样式 */
+.movable-area {
+  width: 100%;
+  height: 220rpx;
+  overflow: visible;
+  position: relative;
+  margin-bottom: 30rpx;
+}
+
+.movable-view {
+  width: 100%;
+  height: auto;
+  display: block;
+  position: relative;
+  z-index: 5;
+  transition: all 0.3s ease;
+}
+
+.menu-item-wrapper {
+  position: relative;
+  margin-bottom: 30rpx;
+  width: 100%;
+  min-height: 220rpx;
+}
+
+.menu-item.edit-state {
+  cursor: move;
+  border-color: #ff7f00;
+  box-shadow: 0 15rpx 50rpx rgba(255, 127, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+/* 编辑模式下的菜单项样式 */
+.edit-mode-item {
+  margin-bottom: 30rpx;
+}
+
+.menu-content-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 30rpx;
+  flex: 1;
+  position: relative;
+  z-index: 10;
+}
+
+/* 删除按钮样式 */
+.delete-btn {
+  position: absolute;
+  top: -20rpx;
+  right: -20rpx;
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 50%;
+  background: rgba(255, 68, 68, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5rpx 15rpx rgba(255, 68, 68, 0.5);
+  z-index: 10;
+}
+
+.delete-btn:hover {
+  background: rgba(255, 68, 68, 1);
+  transform: scale(1.1);
+  box-shadow: 0 8rpx 20rpx rgba(255, 68, 68, 0.7);
+}
+
+.delete-icon {
+  font-size: 40rpx;
+  color: #ffffff;
+  font-weight: bold;
+  line-height: 1;
+  margin-top: -5rpx;
+}
+
+/* 编辑模式项样式 */
+.edit-mode-item {
+  margin-bottom: 30rpx;
+}
+
+/* 编辑模式下的菜单容器 */
+.nav-menu {
+  position: relative;
+}
+
+/* 删除确认对话框样式 */
+.confirm-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 75%;
+  max-width: 500rpx;
+  background: rgba(30, 30, 30, 0.95);
+  border: 2rpx solid #ff7f00;
+  border-radius: 24rpx;
+  box-shadow: 0 20rpx 60rpx rgba(255, 127, 0, 0.3);
+  backdrop-filter: blur(20rpx);
+  z-index: 300;
+  animation: slideUp 0.3s ease;
+  overflow: hidden;
+}
+
+.confirm-content {
+  padding: 40rpx;
+  text-align: center;
+}
+
+.confirm-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #ffffff;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.confirm-message {
+  font-size: 30rpx;
+  color: #b3b3b3;
+  display: block;
+  line-height: 1.5;
+}
+
+.confirm-footer {
+  display: flex;
+  padding: 0 40rpx 40rpx;
+  gap: 20rpx;
+}
+
+/* 设置窗口样式 */
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.setting-label {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.setting-switch {
+  transform: scale(1.2);
+  margin-right: 20rpx;
+}
+
+.setting-desc {
+  font-size: 26rpx;
+  color: #888888;
+  line-height: 1.4;
+  margin-top: 10rpx;
+  display: block;
+}
+
+.delete-confirm-btn {
+  background: linear-gradient(135deg, #ff4444 0%, #ff6666 100%);
+  color: #ffffff;
+  box-shadow: 0 10rpx 30rpx rgba(255, 68, 68, 0.3);
+}
+
+.delete-confirm-btn:hover {
+  transform: translateY(-2rpx);
+  box-shadow: 0 15rpx 40rpx rgba(255, 68, 68, 0.5);
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -40%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-10rpx);
+  }
+  75% {
+    transform: translateX(10rpx);
+  }
+}
+
+/* 菜单项动画 */
+.menu-item {
+  animation: slideDown 0.3s ease;
+}
+
+/* 删除动画 */
+.menu-item.deleting {
+  animation: shake 0.5s ease, fadeIn 0.3s ease reverse;
+  opacity: 0;
+  transform: translateX(-100rpx);
+}
+
+/* 拖动时的样式 */
+.movable-view {
+  z-index: 5;
+}
+
+.movable-view:active {
+  box-shadow: 0 15rpx 50rpx rgba(255, 127, 0, 0.5);
+  transform: scale(1.02);
+  transition: all 0.2s ease;
 }

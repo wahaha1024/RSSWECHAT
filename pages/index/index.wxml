@@ -1,18 +1,148 @@
 <!--index.wxml-->
-<view class="container">
+<view class="container {{isEditMode ? 'edit-mode' : ''}}">
   <!-- 导航菜单 -->
   <view class="nav-header">
     <text class="nav-title">AI ALL IN ONE</text>
-    <text class="nav-subtitle">精选AI资讯</text>
+    <text class="nav-subtitle">{{isEditMode ? '编辑模式' : '快来瞅瞅'}}</text>
+    <view class="edit-mode-header" wx:if="{{isEditMode}}">
+      <button class="finish-btn" bindtap="exitEditMode">完成</button>
+    </view>
   </view>
   
   <view class="nav-menu">
-    <view wx:for="{{menuList}}" wx:key="id" class="menu-item" bindtap="{{item.tapHandler}}">
-      <view class="menu-icon">{{item.icon}}</view>
-      <view class="menu-content">
-        <text class="menu-title">{{item.title}}</text>
-        <text class="menu-desc" wx:if="{{item.showDesc}}">{{item.desc}}</text>
+    <view wx:for="{{menuList}}" wx:key="id" class="menu-item-wrapper">
+      <!-- 正常模式 -->
+      <view 
+        wx:if="{{!isEditMode}}"
+        class="menu-item" 
+        bindtap="{{item.tapHandler}}" 
+        bindlongpress="enterEditMode" 
+        data-url="{{item.url}}" 
+        data-index="{{index}}" 
+        data-id="{{item.id}}"
+      >
+        <view class="menu-content-wrapper">
+          <view class="menu-icon">{{item.icon}}</view>
+          <view class="menu-content">
+            <text class="menu-title">{{item.title}}</text>
+            <text class="menu-desc" wx:if="{{item.showDesc}}">{{item.desc}}</text>
+          </view>
+        </view>
       </view>
+      
+      <!-- 编辑模式 -->
+      <movable-area wx:if="{{isEditMode}}" class="movable-area">
+        <movable-view 
+          direction="vertical" 
+          bindchange="onMoveChange"
+          bindtouchend="onMoveEnd"
+          y="{{item.y}}"
+          data-index="{{index}}"
+          data-id="{{item.id}}"
+          class="movable-view"
+        >
+          <view class="menu-item edit-state">
+            <view class="menu-content-wrapper">
+              <view class="menu-icon">{{item.icon}}</view>
+              <view class="menu-content">
+                <text class="menu-title">{{item.title}}</text>
+                <text class="menu-desc" wx:if="{{item.showDesc}}">{{item.desc}}</text>
+              </view>
+            </view>
+            <view class="delete-btn" wx:if="{{item.id > 4}}" catchtap="showDeleteConfirm" data-index="{{index}}" data-id="{{item.id}}">
+              <text class="delete-icon">×</text>
+            </view>
+          </view>
+        </movable-view>
+      </movable-area>
+    </view>
+  </view>
+  
+  <!-- 圆形加号按钮 -->
+  <view class="add-btn" 
+        bindtap="showAddRssModal" 
+        bindlongpress="onAddBtnLongPress"
+        bindtouchstart="onAddBtnTouchStart"
+        bindtouchend="onAddBtnTouchEnd"
+        wx:if="{{!isEditMode}}"
+  >
+    <text class="add-btn-icon">+</text>
+  </view>
+  
+  <!-- 新增RSS配置模态窗口 -->
+  <view class="modal-overlay" wx:if="{{showModal}}" bindtap="hideAddRssModal"></view>
+  <view class="modal-container" wx:if="{{showModal}}">
+    <view class="modal-header">
+      <text class="modal-title">新增配置</text>
+    </view>
+    <view class="modal-content">
+      <view class="form-item">
+        <text class="form-label">图标</text>
+        <view class="icon-selector">
+          <view class="default-icons">
+            <view wx:for="{{defaultIcons}}" wx:key="index" class="icon-item {{rssForm.icon === item ? 'selected' : ''}}" bindtap="selectIcon" data-icon="{{item}}">
+              <text class="icon">{{item}}</text>
+            </view>
+          </view>
+          <input class="form-input icon-input" placeholder="或手动输入图标" placeholder-class="placeholder" bindinput="onIconInput" value="{{rssForm.icon}}" />
+        </view>
+      </view>
+      <view class="form-item">
+        <text class="form-label">URL地址 <text class="required">*</text></text>
+        <input class="form-input" placeholder="请输入地址" placeholder-class="placeholder" bindinput="onUrlInput" value="{{rssForm.url}}" />
+        <text class="error-message" wx:if="{{errors.url}}">{{errors.url}}</text>
+      </view>
+      <view class="form-item">
+        <text class="form-label">标题 <text class="required">*</text></text>
+        <input class="form-input" placeholder="请输入标题" placeholder-class="placeholder" bindinput="onTitleInput" value="{{rssForm.title}}" />
+        <text class="error-message" wx:if="{{errors.title}}">{{errors.title}}</text>
+      </view>
+      <view class="form-item">
+        <text class="form-label">介绍</text>
+        <textarea class="form-textarea" placeholder="请输入介绍（可选）" placeholder-class="placeholder" bindinput="onDescInput" value="{{rssForm.desc}}" auto-height="true" maxlength="200"></textarea>
+      </view>
+    </view>
+    <view class="modal-footer">
+      <button class="btn cancel-btn" bindtap="hideAddRssModal">取消</button>
+      <button class="btn save-btn" bindtap="saveRssConfig">保存</button>
+    </view>
+  </view>
+  
+  <!-- 删除确认对话框 -->
+  <view class="modal-overlay" wx:if="{{showDeleteConfirm}}" bindtap="hideDeleteConfirm"></view>
+  <view class="confirm-modal" wx:if="{{showDeleteConfirm}}">
+    <view class="confirm-content">
+      <text class="confirm-title">确认删除</text>
+      <text class="confirm-message">确定要删除该订阅项吗？</text>
+    </view>
+    <view class="confirm-footer">
+      <button class="btn cancel-btn" bindtap="hideDeleteConfirm">取消</button>
+      <button class="btn delete-confirm-btn" bindtap="deleteSubscription">删除</button>
+    </view>
+  </view>
+  
+  <!-- 设置窗口 -->
+  <view class="modal-overlay" wx:if="{{showSettingsModal}}" bindtap="hideSettingsModal"></view>
+  <view class="modal-container" wx:if="{{showSettingsModal}}">
+    <view class="modal-header">
+      <text class="modal-title">设置</text>
+    </view>
+    <view class="modal-content">
+      <view class="form-item">
+        <view class="setting-item">
+          <text class="setting-label">显示默认订阅</text>
+          <switch 
+            class="setting-switch" 
+            checked="{{showDefaultSubscriptions}}" 
+            bindchange="toggleDefaultSubscriptions"
+          />
+        </view>
+        <text class="setting-desc">开启后将显示默认的四个订阅项</text>
+      </view>
+    </view>
+    <view class="modal-footer">
+      <button class="btn cancel-btn" bindtap="hideSettingsModal">取消</button>
+      <button class="btn save-btn" bindtap="saveSettings">保存</button>
     </view>
   </view>
 </view>
